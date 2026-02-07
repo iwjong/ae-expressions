@@ -1,12 +1,11 @@
-// Autofade
-// Fades in and out at the ends of the layer
+// Auto Fade
+// Fades in and out at the ends of the layer.
+// Apply to: Opacity.
 //
-// source: http://www.graymachine.com/my-top-5-after-effects-expressions/
+// Source: http://www.graymachine.com/my-top-5-after-effects-expressions/
 //
-// Usage: Add expression to Opacity
-// If there are no markers, the transition variable (no of frames) is used.
-// If there are *2* markers, the first marker is used for end point of the
-// fade in, and the second marker is used to define the start of the fade out.
+// No markers: transition (frames) controls fade length.
+// Two markers: first = end of fade-in, second = start of fade-out.
 
 transition = 20;
 

@@ -2,6 +2,26 @@
 
 The JavaScript files here are [expressions](https://helpx.adobe.com/after-effects/using/expression-basics.html) for After Effects. Some I've developed, some are from colleagues and from the resource sites below. I've tried to credit the original author in the comments for each script.
 
+### Expression files in this repo
+
+| File | Apply to | Description |
+|------|----------|-------------|
+| AutoFade.js | Opacity | Fade in/out at layer in/out points. With 2 markers, uses marker range. |
+| CountdownTimer.js | Source Text | Countdown display (days, hours, minutes, seconds). |
+| inertial-bounce.js | Position, etc. | Inertial bounce when reaching keyframes. |
+| load-external.js | Any | Load and evaluate an external JS file (edit path in script). |
+| LoopingPosition.js | Position | Circular loop motion (radius, angle). |
+| LoopingWiggle.js | Any (wiggle) | Seamless looping wiggle. |
+| MotionTrail.js | Position + Opacity | Two expressions: delayed position and decayed opacity for trail. |
+| pen-tilt.js | Rotation | Pen tilt from velocity with bounce. |
+| PendulumSwing.js | Rotation | Damped pendulum swing. |
+| QuestionMark.js | Position, Scale | Two blocks: damped wobble (position) and ease-out scale 0→100%. |
+| ScaleBounce.js | Scale | Scale bounce at in/out points (locked scale). |
+| StretchScale.js | Scale | Damped oscillating stretch scale. |
+| TextBubble.js | Scale | Ease-in scale 0→100% over 0.3s. |
+
+Copy the expression code into the After Effects expression field for the matching property.
+
 Aside from the code here, there are a number of other resources to help you learn and implement expressions:
 
 ## Expressions
@@ -24,7 +44,7 @@ Aside from the code here, there are a number of other resources to help you lear
 - [Expressionist](http://aescripts.com/expressionist/) — Remco Janssen has written a new expression editor, that gives you a window inside AE with basic IDE features such as syntax highlighting, line numbers and multiple cursors. $40, released 2016-03-03.
 - Paul Tuersley’s [ExpressEdit](http://aescripts.com/pt_expressedit/) is also a good option for managing expressions project-wide. $35.
 
-## Javascript
+## JavaScript
 
 Since Expressions are written in JavaScript, it's good to have a handle on the language.
 

@@ -50,7 +50,7 @@ if (keyNumber > 0 && timeDelta < 1) {
     // separate bounce for X and Y velocities, since we need to make one angle
     // TODO: This should be a function
     bounceX = keyVelocity[0] * amplitude * Math.sin( frequency * timeDelta * 2 * Math.PI ) / Math.exp( decayMass * timeDelta );
-    bounceY = keyVelocity[0] * amplitude * Math.sin( frequency * timeDelta * 2 * Math.PI ) / Math.exp( decayMass * timeDelta );
+    bounceY = keyVelocity[1] * amplitude * Math.sin( frequency * timeDelta * 2 * Math.PI ) / Math.exp( decayMass * timeDelta );
     tiltBounce = tilt + ((bounceX + bounceY) / 50)
 } else {
     tilt;

@@ -1,13 +1,12 @@
 // Inertial Bounce
-// - moves settle into place after bouncing around a little
+// Moves settle into place after bouncing around a little.
+// Apply to: Position (or other keyframe-driven properties).
 //
-// Source:
-// http://www.graymachine.com/my-top-5-after-effects-expressions/
+// Source: http://www.graymachine.com/my-top-5-after-effects-expressions/
 //
-// Usage:
 // amp: amplitude, how much bounce is present
 // freq: frequency, how frequently the bounce occurs
-// decay: a friction/mass setting, higher value means a shorter decay
+// decay: friction/mass; higher = shorter decay
 
 amp = 0.04;
 freq = 3.0;
@@ -29,5 +28,5 @@ if (n > 0 && t < 1) {
     v = velocityAtTime( key(n).time - thisComp.frameDuration / 10 );
     value + v * amp * Math.sin( freq * t * 2 * Math.PI ) / Math.exp( decay * t );
 } else {
-    value
+    value;
 }

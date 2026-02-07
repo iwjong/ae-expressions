@@ -132,8 +132,9 @@ if(include_minutes && minutes_to_count >= 0 && minutes_remaining < 10 && include
 
 
 //////////
-// 
+//
 // Build the final display string
-// 
+// Days and hours are display-only from initial values; remaining days/hours not yet calculated.
+//
 
-days_to_count + "d " + hours_to_count + ":" + display_minutes_remaining + ':' + display_seconds_remaining
+days_to_count + "d " + hours_to_count + ":" + display_minutes_remaining + ":" + display_seconds_remaining

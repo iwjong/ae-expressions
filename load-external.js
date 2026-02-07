@@ -1,11 +1,10 @@
 // Load External
-// Loads an external javascript file and evaluates it
+// Loads an external JavaScript file and evaluates it. Apply to any property that can use the result.
 //
 // Author: Mark Boszko
 //
-// Usage: Replace "~/Desktop/source.js" with the path to your file.
-// Expressions do not (as of 2016-07-14) have access to the path of
-// your project file, so the location must be hard-coded, making it brittle.
+// Replace "~/Desktop/source.js" with the path to your file. Expressions do not have access to the
+// project path, so the path is hard-coded (brittle when moving projects).
 //
 
 try {

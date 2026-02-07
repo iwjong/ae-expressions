@@ -1,10 +1,9 @@
 // Scale with Bounce
-// - Honestly, I'm not sure why you would use this instead of intertial-bounce,
-//   but it was in my archives, so here it is.
+// Scale bounces at layer in and out points. Different behavior than inertial-bounce (position).
 //
 // Source: unknown
 //
-// Usage: Umm… fiddle with it?
+// Apply to: Scale (locked). Tweak rate, freq, decay for feel.
 
 rate = 200;
 rampDur = value[0] / rate;

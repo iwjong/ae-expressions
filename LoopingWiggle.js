@@ -1,3 +1,7 @@
+// Looping Wiggle
+// Apply to: any property that supports wiggle. Seamless loop (no jump at loop boundary).
+// freq: wiggle frequency; amp: amplitude; loopTime: duration of one loop in seconds.
+
 freq = 1;
 amp = 110;
 loopTime = 3;
