@@ -1,29 +1,31 @@
 // Scale with Bounce
-// Scale bounces at layer in and out points. Different behavior than inertial-bounce (position).
+// Scale bounces at layer in and out points. Different behavior than InertialBounce (keyframes).
 //
 // Source: unknown
 //
-// Apply to: Scale (locked). Tweak rate, freq, decay for feel.
+// Apply to: Scale. Keeps the layer's own proportions; works on 2D and 3D layers.
+// rate: scale speed in % per second; freq, decay: bounce feel.
 
 rate = 200;
-rampDur = value[0] / rate;
+base = Math.abs( value[0] );
+rampDur = base / rate;
 freq = 3;
 decay = 15;
 w = freq * Math.PI * 2;
 
 if ( time < ( inPoint + outPoint ) / 2 ) {
     if ( time < ( inPoint + rampDur ) ) {
-        s = linear( time, inPoint, inPoint + rampDur, 0, value[0] );
+        s = linear( time, inPoint, inPoint + rampDur, 0, base );
     } else {
         t = time - ( inPoint + rampDur );
-        s = value[0] + rate * Math.sin( t * w ) / Math.exp( t * decay ) / w;
+        s = base + rate * Math.sin( t * w ) / Math.exp( t * decay ) / w;
     }
 } else {
     if ( time > ( outPoint - rampDur ) ) {
-        s = linear( time, outPoint - rampDur, outPoint, value[0], 0);
+        s = linear( time, outPoint - rampDur, outPoint, base, 0);
     } else {
         t = ( outPoint - rampDur ) - time;
-        s = value[0] + rate * Math.sin( t * w ) / Math.exp( t * decay ) / w;
+        s = base + rate * Math.sin( t * w ) / Math.exp( t * decay ) / w;
     }
 }
-[s,s] // for locked scale
+base == 0 ? value : value * ( s / base )

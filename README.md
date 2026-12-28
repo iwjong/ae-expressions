@@ -6,21 +6,33 @@ The JavaScript files here are [expressions](https://helpx.adobe.com/after-effect
 
 | File | Apply to | Description |
 |------|----------|-------------|
+| AudioPulse.js | Scale | Scale pulses with the loudness of the audio (needs Convert Audio to Keyframes). |
 | AutoFade.js | Opacity | Fade in/out at layer in/out points. With 2 markers, uses marker range. |
+| AutoResizeBox.js | Rectangle Size + Position | Two expressions: a shape rectangle that always fits the text layer above it. |
+| BounceBack.js | Position, etc. | Bounces off each keyframe like a ball off a floor. |
 | CountdownTimer.js | Source Text | Countdown display (days, hours, minutes, seconds). |
-| inertial-bounce.js | Position, etc. | Inertial bounce when reaching keyframes. |
-| load-external.js | Any | Load and evaluate an external JS file (edit path in script). |
-| LoopingPosition.js | Position | Circular loop motion (radius, angle). |
+| InertialBounce.js | Position, etc. | Overshoots and settles when reaching keyframes. |
+| LoadExternal.js | Any | Load and evaluate an external JS file (edit path in script). Legacy ExtendScript engine only. |
+| LoopingPosition.js | Position | Seamless side-to-side, up-and-down or circular loop (radius, loopTime). |
 | LoopingWiggle.js | Any (wiggle) | Seamless looping wiggle. |
+| MarkerPop.js | Scale | Scale pops at every layer marker. |
 | MotionTrail.js | Position + Opacity | Two expressions: delayed position and decayed opacity for trail. |
-| pen-tilt.js | Rotation | Pen tilt from velocity with bounce. |
+| NumberCounter.js | Source Text | Counts between two numbers with thousands separators, prefix and suffix. |
 | PendulumSwing.js | Rotation | Damped pendulum swing. |
-| QuestionMark.js | Position, Scale | Two blocks: damped wobble (position) and ease-out scale 0→100%. |
-| ScaleBounce.js | Scale | Scale bounce at in/out points (locked scale). |
+| PenTilt.js | Rotation | Pen tilt from velocity with bounce. |
+| QuestionMark.js | Position, Scale | Two blocks: damped wobble (position) and ease-out scale pop-in. |
+| ScaleBounce.js | Scale | Scale bounce at in/out points. |
 | StretchScale.js | Scale | Damped oscillating stretch scale. |
-| TextBubble.js | Scale | Ease-in scale 0→100% over 0.3s. |
+| TextBubble.js | Scale | Ease-in scale pop-in over 0.3s. |
+| Typewriter.js | Source Text | Types the text on character by character, with a blinking cursor. |
 
-Copy the expression code into the After Effects expression field for the matching property.
+Copy the expression code into the After Effects expression field for the matching property. Where a file holds two expressions, copy only the block for that property. The numbers at the top of each expression are the settings to adjust.
+
+Scale, Rotation and Opacity expressions build on the value already set on the property, so set that to the layer's resting size, angle or opacity. Timed expressions start at the layer's in-point.
+
+The expressions are written to run in both expression engines (**File > Project Settings > Expressions**), JavaScript and Legacy ExtendScript, except `LoadExternal.js`.
+
+`node tests/run.js` runs every expression against a stand-in for the After Effects globals, as a check for typos. It is no substitute for trying a change in After Effects.
 
 Aside from the code here, there are a number of other resources to help you learn and implement expressions:
 

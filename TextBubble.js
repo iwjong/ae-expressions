@@ -1,4 +1,4 @@
 // Text Bubble pop-in
-// Apply to: Scale. Ease-in from 0% to 100% over 0.3s from layer start.
+// Apply to: Scale. Ease-in from 0% to the layer's own scale over 0.3s from the layer in-point.
 
-easeIn(time, 0, 0.3, [0, 0], [100, 100])
+value * easeIn(time, inPoint, inPoint + 0.3, 0, 1)
